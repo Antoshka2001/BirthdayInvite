@@ -3,23 +3,609 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Виртуальный питомец</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <title>Пригласительный на сочельник а понедельник — 45 лет</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение Google Fonts: Playfair Display / Lora для заголовков и Montserrat для основного текста -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Lora', 'serif'],
+                        lora: ['Lora', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        parchment: '#FAF6F0',
+                        cream: '#FFFDF9',
+                        burgundy: '#6B212C',
+                        terracotta: '#B85042',
+                        gold: '#C59B5F',
+                        ink: '#2C221E',
+                        muted: '#6E5D56',
+                    },
+                    boxShadow: {
+                        'card': '0 20px 50px -12px rgba(44, 34, 30, 0.15), 0 0 1px 1px rgba(197, 155, 95, 0.25)',
+                        'btn': '0 10px 25px -5px rgba(107, 33, 44, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
 
-    <main>
-        <div class="pet-container">
-            <div class="pet">
-                <div class="pet-eyes">
-                    <div class="eye"></div>
-                    <div class="eye"></div>
+    <style>
+        /* Плавные анимации и фоновые текстуры */
+        body {
+            background-color: #F4ECE1;
+            background-image: 
+                radial-gradient(at 15% 15%, rgba(197, 155, 95, 0.14) 0px, transparent 50%),
+                radial-gradient(at 85% 85%, rgba(184, 80, 66, 0.12) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(255, 253, 249, 0.8) 0px, transparent 100%);
+            color: #2C221E;
+            overflow-x: hidden;
+        }
+
+        /* Мерцающие огоньки на фоне */
+        .bokeh {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(8px);
+            animation: floatGlow 8s infinite ease-in-out alternate;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translateY(0px) scale(1); opacity: 0.35; }
+            100% { transform: translateY(-20px) scale(1.15); opacity: 0.7; }
+        }
+
+        /* Анимация тряски для кнопки отказа или модального окна */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            15%, 45%, 75% { transform: translateX(-8px) rotate(-1deg); }
+            30%, 60%, 90% { transform: translateX(8px) rotate(1deg); }
+        }
+
+        .animate-shake {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* Плавное появление карточки */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-appear {
+            animation: fadeUp 0.8s ease-out forwards;
+        }
+
+        /* Тонкая декоративная рамка внутри открытки */
+        .inner-frame {
+            border: 1px solid rgba(197, 155, 95, 0.45);
+            position: relative;
+        }
+
+        .inner-frame::before {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border: 1px dashed rgba(197, 155, 95, 0.3);
+            border-radius: inherit;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased flex flex-col items-center justify-center py-8 px-4 sm:py-12 sm:px-6 relative">
+
+    <!-- Декоративные тёплые огоньки гирлянды на заднем плане -->
+    <div class="bokeh w-32 h-32 bg-amber-300/30 top-10 left-8" style="animation-delay: 0s;"></div>
+    <div class="bokeh w-40 h-40 bg-orange-300/25 bottom-16 right-10" style="animation-delay: 2s;"></div>
+    <div class="bokeh w-24 h-24 bg-rose-300/25 top-1/3 right-1/4" style="animation-delay: 4s;"></div>
+    <div class="bokeh w-36 h-36 bg-yellow-200/35 bottom-1/4 left-1/4" style="animation-delay: 1.5s;"></div>
+
+    <!-- Canvas для праздничного конфетти -->
+    <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- Основная карточка-приглашение -->
+    <main class="relative z-10 w-full max-w-2xl bg-cream rounded-3xl shadow-card p-3 sm:p-5 card-appear">
+        <div class="inner-frame rounded-2xl bg-parchment/60 px-5 py-8 sm:px-10 sm:py-12">
+            
+            <!-- Верхний декоративный элемент: звёздочки / веточка -->
+            <div class="flex items-center justify-center gap-3 mb-5 text-gold">
+                <span class="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-gold/70"></span>
+                <svg class="w-6 h-6 text-terracotta" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.4 8.8L21.5 9.2L16 13.8L17.8 20.8L12 16.9L6.2 20.8L8 13.8L2.5 9.2L9.6 8.8L12 2Z"/>
+                </svg>
+                <span class="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-gold/70"></span>
+            </div>
+
+            <!-- Заголовок пригласительного -->
+            <header class="text-center mb-8">
+                <p class="uppercase tracking-[0.2em] text-xs font-semibold text-terracotta mb-2">
+                    Особый домашний вечер • 45 лет
+                </p>
+                <h1 class="font-serif text-2xl sm:text-4xl font-bold text-burgundy leading-tight">
+                    Пригласительный на сочельник а понедельник
+                </h1>
+            </header>
+
+            <!-- Обращение -->
+            <div class="mb-6">
+                <div class="group inline-flex flex-wrap items-center gap-2">
+                    <h2 id="greetingHeader" class="font-lora text-xl sm:text-2xl font-semibold text-ink italic cursor-pointer rounded-lg px-1 -mx-1 hover:bg-gold/15 transition-colors" title="Нажмите, чтобы изменить имя гостя">
+                        <span id="guestSalutation">Дорогая</span> <span id="guestName" class="border-b border-dashed border-gold/60">Лариса Валентиновна</span>!
+                    </h2>
+                    <button 
+                        id="editGuestBtn" 
+                        type="button" 
+                        aria-label="Изменить имя гостя"
+                        title="Изменить имя гостя и получить персональную ссылку"
+                        class="p-1.5 rounded-lg text-muted/70 hover:text-burgundy hover:bg-gold/15 transition-all cursor-pointer opacity-75 group-hover:opacity-100"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Скрытая по умолчанию панель персонализации для отправителя -->
+                <div id="guestEditorPanel" class="hidden mt-3 p-4 rounded-2xl bg-cream border border-gold/45 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Настройка имени гостя</span>
+                        <button id="closeEditorBtn" type="button" class="text-xs text-muted hover:text-burgundy cursor-pointer">Скрыть ✕</button>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <!-- Выбор обращения -->
+                        <div class="inline-flex rounded-xl bg-parchment p-1 border border-gold/30 shrink-0">
+                            <button type="button" data-salutation="Дорогая" class="salutation-option px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-burgundy text-white">Дорогая</button>
+                            <button type="button" data-salutation="Дорогой" class="salutation-option px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-muted hover:text-burgundy">Дорогой</button>
+                            <button type="button" data-salutation="Дорогие" class="salutation-option px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-muted hover:text-burgundy">Дорогие</button>
+                        </div>
+
+                        <!-- Поле ввода имени -->
+                        <input 
+                            id="guestNameInput" 
+                            type="text" 
+                            value="Лариса Валентиновна"
+                            placeholder="Введите имя гостя..."
+                            class="w-full px-3 py-1.5 rounded-xl bg-parchment border border-gold/40 text-sm text-ink focus:outline-none focus:border-burgundy"
+                        >
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <button 
+                            id="copyLinkBtn" 
+                            type="button" 
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-burgundy/10 hover:bg-burgundy hover:text-white text-burgundy text-xs font-semibold transition-colors cursor-pointer"
+                        >
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            </svg>
+                            <span id="copyLinkText">Скопировать персональную ссылку</span>
+                        </button>
+                        <span class="text-[11px] text-muted">Ссылка откроется сразу с этим именем</span>
+                    </div>
                 </div>
             </div>
-            <div class="pet-shadow"></div>
+
+            <!-- Основной текст -->
+            <div class="space-y-4 text-sm sm:text-base leading-relaxed text-ink/90">
+                <p>
+                    Случилось неизбежное- мне <span class="font-semibold text-burgundy">15.12</span> исполняется <span class="font-semibold text-burgundy">45</span>. Предотвратить это не удалось, так что будем отмечать— дома, по-человечески, без официоза и галстуков.
+                </p>
+
+                <p>
+                    <strong class="font-semibold text-burgundy">Программа:</strong> ужин, который приготовит любимая мамуля, разговоры, от которых не хочется уходить, и музыка, под которую танцевали ещё наши родители — а теперь и мы. Сбор в <span class="font-semibold">17:00</span>. Кто досидит до <span class="font-semibold">00:30</span> — встречает 45-летие на полчаса раньше всех в городе. Кто не досидит — встретит 15-го утром, как обычно, и уже без торта.
+                </p>
+
+                <p class="font-lora italic text-base sm:text-lg text-burgundy/90 bg-gold/10 rounded-xl px-4 py-3 border border-gold/25">
+                    «Дома места хватит всем, тапочки выдадим.»
+                </p>
+            </div>
+
+            <!-- Блок с деталями: Когда, Где, С собой -->
+            <section class="my-8 bg-cream rounded-2xl p-5 sm:p-6 border border-gold/40 shadow-sm space-y-5">
+                <!-- Когда -->
+                <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-xs uppercase tracking-wider font-bold text-terracotta">Когда:</span>
+                        <p class="font-medium text-ink text-sm sm:text-base mt-0.5">
+                            14.12.26, понедельник<br>
+                            сбор гостей в 17:00
+                        </p>
+                    </div>
+                </div>
+
+                <hr class="border-gold/25">
+
+                <!-- Где -->
+                <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-xs uppercase tracking-wider font-bold text-terracotta">Где:</span>
+                        <div class="font-medium text-ink text-sm sm:text-base mt-0.5 leading-snug">
+                            <span class="line-through decoration-terracotta/60 text-muted">г. Санкт Петербург</span>
+                            <span class="inline-block ml-1.5 text-xs font-normal italic text-terracotta bg-terracotta/10 px-2 py-0.5 rounded-full">(шутка)</span>
+                            <div class="font-semibold text-burgundy mt-1">
+                                г. Пинск, ул. Камышовая, 8.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-gold/25">
+
+                <!-- С собой -->
+                <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M20 12v10H4V12"></path>
+                            <path d="M2 7h20v5H2z"></path>
+                            <path d="M12 22V7"></path>
+                            <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                            <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-xs uppercase tracking-wider font-bold text-terracotta">С собой:</span>
+                        <p class="font-medium text-ink text-sm sm:text-base mt-0.5">
+                            хорошее настроение и один смешной тост по желанию. Подарки не обязательны, приходить — обязательно.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Душевное завершение -->
+            <section class="space-y-3.5 text-sm sm:text-base leading-relaxed text-ink/90 mb-8">
+                <p class="font-serif text-lg sm:text-xl font-bold text-burgundy">
+                    Приходите.
+                </p>
+                <p class="font-lora italic text-ink/95 border-l-2 border-gold pl-4">
+                    45 — это когда в 00:30 ночи ты бодр, за столом твои люди, и тебе не нужно объяснять, почему ты этому рад.
+                </p>
+                <p class="font-lora italic text-ink/95 border-l-2 border-terracotta pl-4">
+                    45 — это когда дома уже есть нормальные стулья, а поводов собраться — всё меньше. Этот — стоящий.
+                </p>
+            </section>
+
+            <!-- Подпись -->
+            <div class="text-right mb-9">
+                <p class="font-lora text-base sm:text-lg font-semibold text-burgundy">
+                    Обнимаем, Оля Шкода и семья
+                </p>
+            </div>
+
+            <!-- Разделитель перед кнопками -->
+            <div class="flex items-center justify-center gap-3 mb-7 text-gold/60">
+                <span class="h-px flex-1 bg-gold/30"></span>
+                <span class="text-xs uppercase tracking-widest text-muted font-medium">Ваш ответ</span>
+                <span class="h-px flex-1 bg-gold/30"></span>
+            </div>
+
+            <!-- Интерактивные кнопки -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5">
+                <button 
+                    id="btnAccept" 
+                    type="button"
+                    class="w-full sm:w-auto min-w-[190px] px-7 py-3.5 rounded-2xl bg-gradient-to-r from-burgundy to-terracotta text-white font-semibold text-base shadow-btn hover:brightness-110 active:scale-95 transition-all duration-200 cursor-pointer flex items-center justify-center gap-2"
+                >
+                    <span>Согласиться</span>
+                    <span class="text-lg">🥂</span>
+                </button>
+
+                <button 
+                    id="btnDecline" 
+                    type="button"
+                    class="w-full sm:w-auto min-w-[190px] px-7 py-3.5 rounded-2xl bg-cream border-2 border-muted/30 text-muted font-semibold text-base hover:border-terracotta/50 hover:text-burgundy active:scale-95 transition-all duration-200 cursor-pointer"
+                >
+                    Отказаться
+                </button>
+            </div>
 
         </div>
     </main>
 
+    <!-- Кастомное всплывающее уведомление (Модальное окно) -->
+    <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/55 backdrop-blur-xs transition-opacity duration-200">
+        <div id="modalBox" class="bg-cream border-2 border-gold/60 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl text-center relative transform transition-all">
+            <div id="modalEmoji" class="text-5xl mb-4">🎉</div>
+            <h3 id="modalTitle" class="font-serif text-2xl font-bold text-burgundy mb-3">
+                Заголовок
+            </h3>
+            <p id="modalMessage" class="text-ink text-base sm:text-lg font-medium leading-relaxed mb-6">
+                Сообщение
+            </p>
+            <button 
+                id="modalCloseBtn" 
+                type="button"
+                class="w-full py-3 px-6 rounded-2xl bg-burgundy text-white font-semibold text-base hover:bg-terracotta transition-colors cursor-pointer shadow-md"
+            >
+                Понятно
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnAccept = document.getElementById('btnAccept');
+            const btnDecline = document.getElementById('btnDecline');
+            const modal = document.getElementById('customModal');
+            const modalBox = document.getElementById('modalBox');
+            const modalEmoji = document.getElementById('modalEmoji');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+            const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+            // Элементы персонализации гостя
+            const greetingHeader = document.getElementById('greetingHeader');
+            const guestSalutationEl = document.getElementById('guestSalutation');
+            const guestNameEl = document.getElementById('guestName');
+            const editGuestBtn = document.getElementById('editGuestBtn');
+            const guestEditorPanel = document.getElementById('guestEditorPanel');
+            const closeEditorBtn = document.getElementById('closeEditorBtn');
+            const guestNameInput = document.getElementById('guestNameInput');
+            const salutationButtons = document.querySelectorAll('.salutation-option');
+            const copyLinkBtn = document.getElementById('copyLinkBtn');
+            const copyLinkText = document.getElementById('copyLinkText');
+
+            const DEFAULT_NAME = 'Лариса Валентиновна';
+            const DEFAULT_SALUTATION = 'Дорогая';
+            let currentSalutation = DEFAULT_SALUTATION;
+            let currentName = DEFAULT_NAME;
+
+            // Обновление активного стиля кнопок выбора обращения
+            function updateSalutationButtons(selected) {
+                salutationButtons.forEach(btn => {
+                    if (btn.dataset.salutation === selected) {
+                        btn.classList.add('bg-burgundy', 'text-white');
+                        btn.classList.remove('text-muted', 'hover:text-burgundy');
+                    } else {
+                        btn.classList.remove('bg-burgundy', 'text-white');
+                        btn.classList.add('text-muted', 'hover:text-burgundy');
+                    }
+                });
+            }
+
+            // Применение имени и обращения на странице и обновление URL без перезагрузки
+            function applyGuestInfo(name, salutation, updateHistory = true) {
+                const cleanName = (name || '').trim() || DEFAULT_NAME;
+                const validSalutations = ['Дорогая', 'Дорогой', 'Дорогие'];
+                const cleanSalutation = validSalutations.includes(salutation) ? salutation : DEFAULT_SALUTATION;
+
+                currentName = cleanName;
+                currentSalutation = cleanSalutation;
+
+                guestNameEl.textContent = cleanName;
+                guestSalutationEl.textContent = cleanSalutation;
+                guestNameInput.value = cleanName;
+                updateSalutationButtons(cleanSalutation);
+
+                if (updateHistory) {
+                    try {
+                        const url = new URL(window.location.href);
+                        if (cleanName === DEFAULT_NAME && cleanSalutation === DEFAULT_SALUTATION) {
+                            url.searchParams.delete('name');
+                            url.searchParams.delete('title');
+                        } else {
+                            url.searchParams.set('name', cleanName);
+                            url.searchParams.set('title', cleanSalutation);
+                        }
+                        window.history.replaceState({}, '', url.toString());
+                    } catch (e) {
+                        // Игнорируем ограничения history API в изолированных iframe
+                    }
+                }
+            }
+
+            // Инициализация из URL-параметров (?name=...&title=...)
+            const urlParams = new URLSearchParams(window.location.search);
+            const paramName = urlParams.get('name');
+            const paramTitle = urlParams.get('title');
+            if (paramName || paramTitle) {
+                applyGuestInfo(paramName || DEFAULT_NAME, paramTitle || DEFAULT_SALUTATION, false);
+            }
+
+            // Открытие/закрытие панели редактирования
+            function toggleEditor(show) {
+                if (show) {
+                    guestEditorPanel.classList.remove('hidden');
+                    guestNameInput.focus();
+                    guestNameInput.select();
+                } else {
+                    guestEditorPanel.classList.add('hidden');
+                }
+            }
+
+            editGuestBtn.addEventListener('click', () => {
+                const isHidden = guestEditorPanel.classList.contains('hidden');
+                toggleEditor(isHidden);
+            });
+
+            greetingHeader.addEventListener('click', () => {
+                const isHidden = guestEditorPanel.classList.contains('hidden');
+                toggleEditor(isHidden);
+            });
+
+            closeEditorBtn.addEventListener('click', () => toggleEditor(false));
+
+            // Живое обновление при вводе имени
+            guestNameInput.addEventListener('input', (e) => {
+                applyGuestInfo(e.target.value, currentSalutation, true);
+            });
+
+            // Переключение "Дорогая / Дорогой / Дорогие"
+            salutationButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    applyGuestInfo(guestNameInput.value, btn.dataset.salutation, true);
+                });
+            });
+
+            // Копирование персональной ссылки в буфер обмена
+            copyLinkBtn.addEventListener('click', () => {
+                const shareUrl = new URL(window.location.href);
+                shareUrl.searchParams.set('name', currentName);
+                shareUrl.searchParams.set('title', currentSalutation);
+                const linkToCopy = shareUrl.toString();
+
+                const tempInput = document.createElement('textarea');
+                tempInput.value = linkToCopy;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    const originalText = copyLinkText.textContent;
+                    copyLinkText.textContent = 'Ссылка скопирована! ✓';
+                    copyLinkBtn.classList.add('bg-burgundy', 'text-white');
+                    setTimeout(() => {
+                        copyLinkText.textContent = originalText;
+                        copyLinkBtn.classList.remove('bg-burgundy', 'text-white');
+                    }, 2200);
+                } catch (err) {
+                    copyLinkText.textContent = 'Не удалось скопировать';
+                }
+                document.body.removeChild(tempInput);
+            });
+
+            // Функция показа модального окна
+            function showModal({ emoji, title, message, btnText, isShake = false }) {
+                modalEmoji.textContent = emoji;
+                modalTitle.textContent = title;
+                modalMessage.textContent = message;
+                modalCloseBtn.textContent = btnText;
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+
+                modalBox.classList.remove('animate-shake');
+                if (isShake) {
+                    // Перезапуск анимации встряски
+                    void modalBox.offsetWidth;
+                    modalBox.classList.add('animate-shake');
+                }
+            }
+
+            // Закрытие модального окна
+            function closeModal() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            modalCloseBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+
+            // Кнопка "Согласиться"
+            btnAccept.addEventListener('click', () => {
+                launchConfetti();
+                showModal({
+                    emoji: '🥂✨',
+                    title: 'Ура! Ждём с нетерпением!',
+                    message: 'Тапочки уже греются, салаты нарезаются! До встречи 14 декабря в 17:00 по адресу: г. Пинск, ул. Камышовая, 8.',
+                    btnText: 'До встречи за столом!',
+                    isShake: false
+                });
+            });
+
+            // Кнопка "Отказаться" — выводит точное уведомление по запросу пользователя
+            btnDecline.addEventListener('click', () => {
+                showModal({
+                    emoji: '🤨',
+                    title: 'Отказ не принимается!',
+                    message: 'да еб твою, еще чего',
+                    btnText: 'Ладно-ладно, иду!',
+                    isShake: true
+                });
+            });
+
+            // Лёгкий генератор конфетти на Canvas при нажатии "Согласиться"
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let animationId = null;
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            function launchConfetti() {
+                const colors = ['#6B212C', '#B85042', '#C59B5F', '#E6B86A', '#D97757'];
+                particles = [];
+                for (let i = 0; i < 110; i++) {
+                    particles.push({
+                        x: canvas.width / 2 + (Math.random() - 0.5) * 200,
+                        y: canvas.height * 0.65,
+                        vx: (Math.random() - 0.5) * 14,
+                        vy: Math.random() * -15 - 5,
+                        size: Math.random() * 8 + 4,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        rotation: Math.random() * 360,
+                        rotationSpeed: (Math.random() - 0.5) * 10,
+                        gravity: 0.35,
+                        opacity: 1
+                    });
+                }
+                if (!animationId) {
+                    animateConfetti();
+                }
+            }
+
+            function animateConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach((p, index) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += p.gravity;
+                    p.rotation += p.rotationSpeed;
+                    p.opacity -= 0.008;
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.opacity);
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    ctx.restore();
+
+                    if (p.opacity <= 0 || p.y > canvas.height + 20) {
+                        particles.splice(index, 1);
+                    }
+                });
+
+                if (particles.length > 0) {
+                    animationId = requestAnimationFrame(animateConfetti);
+                } else {
+                    animationId = null;
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+        });
+    </script>
 </body>
 </html>
