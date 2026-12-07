@@ -138,62 +138,9 @@
 
             <!-- Обращение -->
             <div class="mb-6">
-                <div class="group inline-flex flex-wrap items-center gap-2">
-                    <h2 id="greetingHeader" class="font-lora text-xl sm:text-2xl font-semibold text-ink italic cursor-pointer rounded-lg px-1 -mx-1 hover:bg-gold/15 transition-colors" title="Нажмите, чтобы изменить имя гостя">
-                        <span id="guestSalutation">Дорогая</span> <span id="guestName" class="border-b border-dashed border-gold/60">Лариса Валентиновна</span>!
-                    </h2>
-                    <button 
-                        id="editGuestBtn" 
-                        type="button" 
-                        aria-label="Изменить имя гостя"
-                        title="Изменить имя гостя и получить персональную ссылку"
-                        class="p-1.5 rounded-lg text-muted/70 hover:text-burgundy hover:bg-gold/15 transition-all cursor-pointer opacity-75 group-hover:opacity-100"
-                    >
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                        </svg>
-                    </button>
-                </div>
-
-                <!-- Скрытая по умолчанию панель персонализации для отправителя -->
-                <div id="guestEditorPanel" class="hidden mt-3 p-4 rounded-2xl bg-cream border border-gold/45 shadow-sm space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Настройка имени гостя</span>
-                        <button id="closeEditorBtn" type="button" class="text-xs text-muted hover:text-burgundy cursor-pointer">Скрыть ✕</button>
-                    </div>
-                    
-                    <div class="flex flex-col sm:flex-row gap-2">
-                        <!-- Выбор обращения -->
-                        <div class="inline-flex rounded-xl bg-parchment p-1 border border-gold/30 shrink-0">
-                            <button type="button" data-salutation="Дорогая" class="salutation-option px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-burgundy text-white">Дорогая</button>
-                            <button type="button" data-salutation="Дорогой" class="salutation-option px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-muted hover:text-burgundy">Дорогой</button>
-                            <button type="button" data-salutation="Дорогие" class="salutation-option px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-muted hover:text-burgundy">Дорогие</button>
-                        </div>
-
-                        <!-- Поле ввода имени -->
-                        <input 
-                            id="guestNameInput" 
-                            type="text" 
-                            value="Лариса Валентиновна"
-                            placeholder="Введите имя гостя..."
-                            class="w-full px-3 py-1.5 rounded-xl bg-parchment border border-gold/40 text-sm text-ink focus:outline-none focus:border-burgundy"
-                        >
-                    </div>
-
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                        <button 
-                            id="copyLinkBtn" 
-                            type="button" 
-                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-burgundy/10 hover:bg-burgundy hover:text-white text-burgundy text-xs font-semibold transition-colors cursor-pointer"
-                        >
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                            </svg>
-                            <span id="copyLinkText">Скопировать персональную ссылку</span>
-                        </button>
-                        <span class="text-[11px] text-muted">Ссылка откроется сразу с этим именем</span>
-                    </div>
-                </div>
+                <h2 class="font-lora text-xl sm:text-2xl font-semibold text-ink italic">
+                    <span id="guestSalutation">Дорогая</span> <span id="guestName">Лариса Валентиновна</span>!
+                </h2>
             </div>
 
             <!-- Основной текст -->
@@ -357,137 +304,18 @@
             const modalMessage = document.getElementById('modalMessage');
             const modalCloseBtn = document.getElementById('modalCloseBtn');
 
-            // Элементы персонализации гостя
-            const greetingHeader = document.getElementById('greetingHeader');
+            // Подстановка имени и обращения только из URL-параметров (?name=...&title=...)
             const guestSalutationEl = document.getElementById('guestSalutation');
             const guestNameEl = document.getElementById('guestName');
-            const editGuestBtn = document.getElementById('editGuestBtn');
-            const guestEditorPanel = document.getElementById('guestEditorPanel');
-            const closeEditorBtn = document.getElementById('closeEditorBtn');
-            const guestNameInput = document.getElementById('guestNameInput');
-            const salutationButtons = document.querySelectorAll('.salutation-option');
-            const copyLinkBtn = document.getElementById('copyLinkBtn');
-            const copyLinkText = document.getElementById('copyLinkText');
-
             const DEFAULT_NAME = 'Лариса Валентиновна';
             const DEFAULT_SALUTATION = 'Дорогая';
-            let currentSalutation = DEFAULT_SALUTATION;
-            let currentName = DEFAULT_NAME;
 
-            // Обновление активного стиля кнопок выбора обращения
-            function updateSalutationButtons(selected) {
-                salutationButtons.forEach(btn => {
-                    if (btn.dataset.salutation === selected) {
-                        btn.classList.add('bg-burgundy', 'text-white');
-                        btn.classList.remove('text-muted', 'hover:text-burgundy');
-                    } else {
-                        btn.classList.remove('bg-burgundy', 'text-white');
-                        btn.classList.add('text-muted', 'hover:text-burgundy');
-                    }
-                });
-            }
-
-            // Применение имени и обращения на странице и обновление URL без перезагрузки
-            function applyGuestInfo(name, salutation, updateHistory = true) {
-                const cleanName = (name || '').trim() || DEFAULT_NAME;
-                const validSalutations = ['Дорогая', 'Дорогой', 'Дорогие'];
-                const cleanSalutation = validSalutations.includes(salutation) ? salutation : DEFAULT_SALUTATION;
-
-                currentName = cleanName;
-                currentSalutation = cleanSalutation;
-
-                guestNameEl.textContent = cleanName;
-                guestSalutationEl.textContent = cleanSalutation;
-                guestNameInput.value = cleanName;
-                updateSalutationButtons(cleanSalutation);
-
-                if (updateHistory) {
-                    try {
-                        const url = new URL(window.location.href);
-                        if (cleanName === DEFAULT_NAME && cleanSalutation === DEFAULT_SALUTATION) {
-                            url.searchParams.delete('name');
-                            url.searchParams.delete('title');
-                        } else {
-                            url.searchParams.set('name', cleanName);
-                            url.searchParams.set('title', cleanSalutation);
-                        }
-                        window.history.replaceState({}, '', url.toString());
-                    } catch (e) {
-                        // Игнорируем ограничения history API в изолированных iframe
-                    }
-                }
-            }
-
-            // Инициализация из URL-параметров (?name=...&title=...)
             const urlParams = new URLSearchParams(window.location.search);
-            const paramName = urlParams.get('name');
-            const paramTitle = urlParams.get('title');
-            if (paramName || paramTitle) {
-                applyGuestInfo(paramName || DEFAULT_NAME, paramTitle || DEFAULT_SALUTATION, false);
-            }
+            const paramName = (urlParams.get('name') || '').trim();
+            const paramTitle = (urlParams.get('title') || '').trim();
 
-            // Открытие/закрытие панели редактирования
-            function toggleEditor(show) {
-                if (show) {
-                    guestEditorPanel.classList.remove('hidden');
-                    guestNameInput.focus();
-                    guestNameInput.select();
-                } else {
-                    guestEditorPanel.classList.add('hidden');
-                }
-            }
-
-            editGuestBtn.addEventListener('click', () => {
-                const isHidden = guestEditorPanel.classList.contains('hidden');
-                toggleEditor(isHidden);
-            });
-
-            greetingHeader.addEventListener('click', () => {
-                const isHidden = guestEditorPanel.classList.contains('hidden');
-                toggleEditor(isHidden);
-            });
-
-            closeEditorBtn.addEventListener('click', () => toggleEditor(false));
-
-            // Живое обновление при вводе имени
-            guestNameInput.addEventListener('input', (e) => {
-                applyGuestInfo(e.target.value, currentSalutation, true);
-            });
-
-            // Переключение "Дорогая / Дорогой / Дорогие"
-            salutationButtons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    applyGuestInfo(guestNameInput.value, btn.dataset.salutation, true);
-                });
-            });
-
-            // Копирование персональной ссылки в буфер обмена
-            copyLinkBtn.addEventListener('click', () => {
-                const shareUrl = new URL(window.location.href);
-                shareUrl.searchParams.set('name', currentName);
-                shareUrl.searchParams.set('title', currentSalutation);
-                const linkToCopy = shareUrl.toString();
-
-                const tempInput = document.createElement('textarea');
-                tempInput.value = linkToCopy;
-                tempInput.style.position = 'fixed';
-                tempInput.style.opacity = '0';
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                try {
-                    document.execCommand('copy');
-                    const originalText = copyLinkText.textContent;
-                    copyLinkText.textContent = 'Ссылка скопирована! ✓';
-                    copyLinkBtn.classList.add('bg-burgundy', 'text-white');
-                    setTimeout(() => {
-                        copyLinkText.textContent = originalText;
-                        copyLinkBtn.classList.remove('bg-burgundy', 'text-white');
-                    }, 2200);
-                } catch (err) {
-                    copyLinkText.textContent = 'Не удалось скопировать';
-                }
-                document.body.removeChild(tempInput);
-            });
+            guestNameEl.textContent = paramName || DEFAULT_NAME;
+            guestSalutationEl.textContent = paramTitle || DEFAULT_SALUTATION;
 
             // Функция показа модального окна
             function showModal({ emoji, title, message, btnText, isShake = false }) {
