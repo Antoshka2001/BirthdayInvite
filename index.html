@@ -120,9 +120,62 @@
             <!-- Верхний декоративный элемент: звёздочки / веточка -->
             <div class="flex items-center justify-center gap-3 mb-5 text-gold">
                 <span class="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-gold/70"></span>
-                <svg class="w-6 h-6 text-terracotta" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2L14.4 8.8L21.5 9.2L16 13.8L17.8 20.8L12 16.9L6.2 20.8L8 13.8L2.5 9.2L9.6 8.8L12 2Z"/>
-                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="120" height="140" role="img" aria-label="Ягодка">
+  <defs>
+    <!-- Градиент самой ягоды -->
+    <radialGradient id="berryGrad" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ff4d6d" />
+      <stop offset="65%" stop-color="#e61946" />
+      <stop offset="100%" stop-color="#9e0b2b" />
+    </radialGradient>
+    <!-- Градиент листочков -->
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4cd964" />
+      <stop offset="100%" stop-color="#228b22" />
+    </linearGradient>
+  </defs>
+
+  <!-- Хвостик / черенок -->
+  <path d="M60 12 Q64 4 70 6" fill="none" stroke="#2d7a2d" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Тело ягоды -->
+  <path d="M60 32
+           C32 32, 16 54, 22 82
+           C27 105, 47 124, 60 130
+           C73 124, 93 105, 98 82
+           C104 54, 88 32, 60 32 Z"
+        fill="url(#berryGrad)" />
+
+  <!-- Блики для объёма -->
+  <ellipse cx="41" cy="58" rx="6" ry="12" transform="rotate(-18 41 58)" fill="#ffffff" opacity="0.28" />
+  <circle cx="37" cy="75" r="2.5" fill="#ffffff" opacity="0.22" />
+
+  <!-- Зёрнышки -->
+  <g fill="#ffe599" opacity="0.9">
+    <ellipse cx="44" cy="52" rx="1.8" ry="2.8" transform="rotate(-15 44 52)" />
+    <ellipse cx="60" cy="50" rx="1.8" ry="2.8" />
+    <ellipse cx="76" cy="52" rx="1.8" ry="2.8" transform="rotate(15 76 52)" />
+
+    <ellipse cx="35" cy="70" rx="1.8" ry="2.8" transform="rotate(-20 35 70)" />
+    <ellipse cx="52" cy="68" rx="1.8" ry="2.8" transform="rotate(-5 52 68)" />
+    <ellipse cx="68" cy="68" rx="1.8" ry="2.8" transform="rotate(5 68 68)" />
+    <ellipse cx="85" cy="70" rx="1.8" ry="2.8" transform="rotate(20 85 70)" />
+
+    <ellipse cx="42" cy="88" rx="1.8" ry="2.8" transform="rotate(-15 42 88)" />
+    <ellipse cx="60" cy="87" rx="1.8" ry="2.8" />
+    <ellipse cx="78" cy="88" rx="1.8" ry="2.8" transform="rotate(15 78 88)" />
+
+    <ellipse cx="51" cy="105" rx="1.8" ry="2.8" transform="rotate(-10 51 105)" />
+    <ellipse cx="69" cy="105" rx="1.8" ry="2.8" transform="rotate(10 69 105)" />
+
+    <ellipse cx="60" cy="118" rx="1.6" ry="2.4" />
+  </g>
+
+  <!-- Зелёная чашелистика / листья сверху -->
+  <path d="M60 36
+           L46 24 L49 34 L31 33 L44 41 L37 49 L53 43 L60 51 L67 43 L83 49 L76 41 L89 33 L71 34 L74 24 Z"
+        fill="url(#leafGrad)" stroke="#1b5e20" stroke-width="1.2" stroke-linejoin="round" />
+</svg>
                 <span class="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-gold/70"></span>
             </div>
 
