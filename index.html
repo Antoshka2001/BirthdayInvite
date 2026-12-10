@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Пригласительный на сочельник а понедельник — 45 лет</title>
+    <title>Пригласительный на сочельник в понедельник — 45 лет</title>
     <!-- Подключение Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Подключение Google Fonts: Playfair Display / Lora для заголовков и Montserrat для основного текста -->
@@ -39,7 +39,6 @@
     </script>
 
     <style>
-        /* Плавные анимации и фоновые текстуры */
         body {
             background-color: #F4ECE1;
             background-image: 
@@ -50,7 +49,6 @@
             overflow-x: hidden;
         }
 
-        /* Мерцающие огоньки на фоне */
         .bokeh {
             position: fixed;
             border-radius: 50%;
@@ -65,7 +63,6 @@
             100% { transform: translateY(-20px) scale(1.15); opacity: 0.7; }
         }
 
-        /* Анимация тряски для кнопки отказа или модального окна */
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
             15%, 45%, 75% { transform: translateX(-8px) rotate(-1deg); }
@@ -76,7 +73,6 @@
             animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
         }
 
-        /* Плавное появление карточки */
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(24px); }
             to { opacity: 1; transform: translateY(0); }
@@ -86,7 +82,6 @@
             animation: fadeUp 0.8s ease-out forwards;
         }
 
-        /* Тонкая декоративная рамка внутри открытки */
         .inner-frame {
             border: 1px solid rgba(197, 155, 95, 0.45);
             position: relative;
@@ -104,99 +99,69 @@
 </head>
 <body class="min-h-screen font-sans antialiased flex flex-col items-center justify-center py-8 px-4 sm:py-12 sm:px-6 relative">
 
-    <!-- Декоративные тёплые огоньки гирлянды на заднем плане -->
     <div class="bokeh w-32 h-32 bg-amber-300/30 top-10 left-8" style="animation-delay: 0s;"></div>
     <div class="bokeh w-40 h-40 bg-orange-300/25 bottom-16 right-10" style="animation-delay: 2s;"></div>
     <div class="bokeh w-24 h-24 bg-rose-300/25 top-1/3 right-1/4" style="animation-delay: 4s;"></div>
     <div class="bokeh w-36 h-36 bg-yellow-200/35 bottom-1/4 left-1/4" style="animation-delay: 1.5s;"></div>
 
-    <!-- Canvas для праздничного конфетти -->
     <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
-    <!-- Основная карточка-приглашение -->
     <main class="relative z-10 w-full max-w-2xl bg-cream rounded-3xl shadow-card p-3 sm:p-5 card-appear">
         <div class="inner-frame rounded-2xl bg-parchment/60 px-5 py-8 sm:px-10 sm:py-12">
             
-            <!-- Верхний декоративный элемент: звёздочки / веточка -->
             <div class="flex items-center justify-center gap-3 mb-5 text-gold">
                 <span class="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-gold/70"></span>
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="60" height="70" role="img" aria-label="Ягодка">
-  <defs>
-    <!-- Градиент самой ягоды -->
-    <radialGradient id="berryGrad" cx="40%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#ff4d6d" />
-      <stop offset="65%" stop-color="#e61946" />
-      <stop offset="100%" stop-color="#9e0b2b" />
-    </radialGradient>
-    <!-- Градиент листочков -->
-    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4cd964" />
-      <stop offset="100%" stop-color="#228b22" />
-    </linearGradient>
-  </defs>
-
-  <!-- Хвостик / черенок -->
-  <path d="M60 12 Q64 4 70 6" fill="none" stroke="#2d7a2d" stroke-width="4" stroke-linecap="round" />
-
-  <!-- Тело ягоды -->
-  <path d="M60 32
-           C32 32, 16 54, 22 82
-           C27 105, 47 124, 60 130
-           C73 124, 93 105, 98 82
-           C104 54, 88 32, 60 32 Z"
-        fill="url(#berryGrad)" />
-
-  <!-- Блики для объёма -->
-  <ellipse cx="41" cy="58" rx="6" ry="12" transform="rotate(-18 41 58)" fill="#ffffff" opacity="0.28" />
-  <circle cx="37" cy="75" r="2.5" fill="#ffffff" opacity="0.22" />
-
-  <!-- Зёрнышки -->
-  <g fill="#ffe599" opacity="0.9">
-    <ellipse cx="44" cy="52" rx="1.8" ry="2.8" transform="rotate(-15 44 52)" />
-    <ellipse cx="60" cy="50" rx="1.8" ry="2.8" />
-    <ellipse cx="76" cy="52" rx="1.8" ry="2.8" transform="rotate(15 76 52)" />
-
-    <ellipse cx="35" cy="70" rx="1.8" ry="2.8" transform="rotate(-20 35 70)" />
-    <ellipse cx="52" cy="68" rx="1.8" ry="2.8" transform="rotate(-5 52 68)" />
-    <ellipse cx="68" cy="68" rx="1.8" ry="2.8" transform="rotate(5 68 68)" />
-    <ellipse cx="85" cy="70" rx="1.8" ry="2.8" transform="rotate(20 85 70)" />
-
-    <ellipse cx="42" cy="88" rx="1.8" ry="2.8" transform="rotate(-15 42 88)" />
-    <ellipse cx="60" cy="87" rx="1.8" ry="2.8" />
-    <ellipse cx="78" cy="88" rx="1.8" ry="2.8" transform="rotate(15 78 88)" />
-
-    <ellipse cx="51" cy="105" rx="1.8" ry="2.8" transform="rotate(-10 51 105)" />
-    <ellipse cx="69" cy="105" rx="1.8" ry="2.8" transform="rotate(10 69 105)" />
-
-    <ellipse cx="60" cy="118" rx="1.6" ry="2.4" />
-  </g>
-
-  <!-- Зелёная чашелистика / листья сверху -->
-  <path d="M60 36
-           L46 24 L49 34 L31 33 L44 41 L37 49 L53 43 L60 51 L67 43 L83 49 L76 41 L89 33 L71 34 L74 24 Z"
-        fill="url(#leafGrad)" stroke="#1b5e20" stroke-width="1.2" stroke-linejoin="round" />
-</svg>
+                  <defs>
+                    <radialGradient id="berryGrad" cx="40%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#ff4d6d" />
+                      <stop offset="65%" stop-color="#e61946" />
+                      <stop offset="100%" stop-color="#9e0b2b" />
+                    </radialGradient>
+                    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#4cd964" />
+                      <stop offset="100%" stop-color="#228b22" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M60 12 Q64 4 70 6" fill="none" stroke="#2d7a2d" stroke-width="4" stroke-linecap="round" />
+                  <path d="M60 32 C32 32, 16 54, 22 82 C27 105, 47 124, 60 130 C73 124, 93 105, 98 82 C104 54, 88 32, 60 32 Z" fill="url(#berryGrad)" />
+                  <ellipse cx="41" cy="58" rx="6" ry="12" transform="rotate(-18 41 58)" fill="#ffffff" opacity="0.28" />
+                  <circle cx="37" cy="75" r="2.5" fill="#ffffff" opacity="0.22" />
+                  <g fill="#ffe599" opacity="0.9">
+                    <ellipse cx="44" cy="52" rx="1.8" ry="2.8" transform="rotate(-15 44 52)" />
+                    <ellipse cx="60" cy="50" rx="1.8" ry="2.8" />
+                    <ellipse cx="76" cy="52" rx="1.8" ry="2.8" transform="rotate(15 76 52)" />
+                    <ellipse cx="35" cy="70" rx="1.8" ry="2.8" transform="rotate(-20 35 70)" />
+                    <ellipse cx="52" cy="68" rx="1.8" ry="2.8" transform="rotate(-5 52 68)" />
+                    <ellipse cx="68" cy="68" rx="1.8" ry="2.8" transform="rotate(5 68 68)" />
+                    <ellipse cx="85" cy="70" rx="1.8" ry="2.8" transform="rotate(20 85 70)" />
+                    <ellipse cx="42" cy="88" rx="1.8" ry="2.8" transform="rotate(-15 42 88)" />
+                    <ellipse cx="60" cy="87" rx="1.8" ry="2.8" />
+                    <ellipse cx="78" cy="88" rx="1.8" ry="2.8" transform="rotate(15 78 88)" />
+                    <ellipse cx="51" cy="105" rx="1.8" ry="2.8" transform="rotate(-10 51 105)" />
+                    <ellipse cx="69" cy="105" rx="1.8" ry="2.8" transform="rotate(10 69 105)" />
+                    <ellipse cx="60" cy="118" rx="1.6" ry="2.4" />
+                  </g>
+                  <path d="M60 36 L46 24 L49 34 L31 33 L44 41 L37 49 L53 43 L60 51 L67 43 L83 49 L76 41 L89 33 L71 34 L74 24 Z" fill="url(#leafGrad)" stroke="#1b5e20" stroke-width="1.2" stroke-linejoin="round" />
+                </svg>
                 <span class="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-gold/70"></span>
             </div>
 
-            <!-- Заголовок пригласительного -->
             <header class="text-center mb-8">
                 <p class="uppercase tracking-[0.2em] text-xs font-semibold text-terracotta mb-2">
                     Особый домашний вечер • 45 лет
                 </p>
                 <h1 class="font-serif text-2xl sm:text-4xl font-bold text-burgundy leading-tight">
-                    Пригласительный на сочельник а понедельник
+                    Пригласительный на сочельник в понедельник
                 </h1>
             </header>
 
-            <!-- Обращение -->
             <div class="mb-6">
                 <h2 class="font-lora text-xl sm:text-2xl font-semibold text-ink italic">
                     <span id="guestSalutation"></span> <span id="guestName"></span>!
                 </h2>
             </div>
 
-            <!-- Основной текст -->
             <div class="space-y-4 text-sm sm:text-base leading-relaxed text-ink/90">
                 <p>
                     Случилось неизбежное- мне <span class="font-semibold text-burgundy">15.12</span> исполняется <span class="font-semibold text-burgundy">45</span>. Предотвратить это не удалось, так что будем отмечать— дома, по-человечески, без официоза и галстуков.
@@ -211,9 +176,7 @@
                 </p>
             </div>
 
-            <!-- Блок с деталями: Когда, Где, С собой -->
             <section class="my-8 bg-cream rounded-2xl p-5 sm:p-6 border border-gold/40 shadow-sm space-y-5">
-                <!-- Когда -->
                 <div class="flex items-start gap-3.5">
                     <div class="w-10 h-10 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center shrink-0 mt-0.5">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -234,7 +197,6 @@
 
                 <hr class="border-gold/25">
 
-                <!-- Где -->
                 <div class="flex items-start gap-3.5">
                     <div class="w-10 h-10 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center shrink-0 mt-0.5">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -255,7 +217,6 @@
 
                 <hr class="border-gold/25">
 
-                <!-- С собой -->
                 <div class="flex items-start gap-3.5">
                     <div class="w-10 h-10 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center shrink-0 mt-0.5">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -275,7 +236,6 @@
                 </div>
             </section>
 
-            <!-- Душевное завершение -->
             <section class="space-y-3.5 text-sm sm:text-base leading-relaxed text-ink/90 mb-8">
                 <p class="font-serif text-lg sm:text-xl font-bold text-burgundy">
                     Приходите.
@@ -288,21 +248,18 @@
                 </p>
             </section>
 
-            <!-- Подпись -->
             <div class="text-right mb-9">
                 <p class="font-lora text-base sm:text-lg font-semibold text-burgundy">
                     Обнимаем, Оля Шкода и семья
                 </p>
             </div>
 
-            <!-- Разделитель перед кнопками -->
             <div class="flex items-center justify-center gap-3 mb-7 text-gold/60">
                 <span class="h-px flex-1 bg-gold/30"></span>
                 <span class="text-xs uppercase tracking-widest text-muted font-medium">Ваш ответ</span>
                 <span class="h-px flex-1 bg-gold/30"></span>
             </div>
 
-            <!-- Интерактивные кнопки -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5">
                 <button 
                     id="btnAccept" 
@@ -325,7 +282,6 @@
         </div>
     </main>
 
-    <!-- Кастомное всплывающее уведомление (Модальное окно) -->
     <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/55 backdrop-blur-xs transition-opacity duration-200">
         <div id="modalBox" class="bg-cream border-2 border-gold/60 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl text-center relative transform transition-all">
             <div id="modalEmoji" class="text-5xl mb-4">🎉</div>
@@ -356,20 +312,36 @@
             const modalMessage = document.getElementById('modalMessage');
             const modalCloseBtn = document.getElementById('modalCloseBtn');
 
-            // Подстановка имени и обращения только из URL-параметров (?name=...&title=...)
             const guestSalutationEl = document.getElementById('guestSalutation');
             const guestNameEl = document.getElementById('guestName');
             const DEFAULT_NAME = 'Лариса Валентиновна';
             const DEFAULT_SALUTATION = 'Дорогая';
 
+            // Безопасное чтение параметра с защитой от двойного % и ошибок decodeURIComponent
+            function readSafeParam(params, key) {
+                const raw = params.get(key);
+                if (!raw) return '';
+                let value = raw.trim();
+                for (let i = 0; i < 2; i++) {
+                    if (!/%[0-9A-Fa-f]{2}/.test(value)) break;
+                    try {
+                        const decoded = decodeURIComponent(value);
+                        if (decoded === value) break;
+                        value = decoded;
+                    } catch {
+                        break;
+                    }
+                }
+                return value.trim();
+            }
+
             const urlParams = new URLSearchParams(window.location.search);
-            const paramName = (urlParams.get('name') || '').trim();
-            const paramTitle = (urlParams.get('title') || '').trim();
+            const paramName = readSafeParam(urlParams, 'name');
+            const paramTitle = readSafeParam(urlParams, 'title');
 
             guestNameEl.textContent = paramName || DEFAULT_NAME;
             guestSalutationEl.textContent = paramTitle || DEFAULT_SALUTATION;
 
-            // Функция показа модального окна
             function showModal({ emoji, title, message, btnText, isShake = false }) {
                 modalEmoji.textContent = emoji;
                 modalTitle.textContent = title;
@@ -381,13 +353,11 @@
 
                 modalBox.classList.remove('animate-shake');
                 if (isShake) {
-                    // Перезапуск анимации встряски
                     void modalBox.offsetWidth;
                     modalBox.classList.add('animate-shake');
                 }
             }
 
-            // Закрытие модального окна
             function closeModal() {
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
@@ -398,7 +368,6 @@
                 if (e.target === modal) closeModal();
             });
 
-            // Кнопка "Согласиться"
             btnAccept.addEventListener('click', () => {
                 launchConfetti();
                 showModal({
@@ -410,7 +379,6 @@
                 });
             });
 
-            // Кнопка "Отказаться" — выводит точное уведомление по запросу пользователя
             btnDecline.addEventListener('click', () => {
                 showModal({
                     emoji: '🤨',
@@ -421,7 +389,6 @@
                 });
             });
 
-            // Лёгкий генератор конфетти на Canvas при нажатии "Согласиться"
             const canvas = document.getElementById('confettiCanvas');
             const ctx = canvas.getContext('2d');
             let particles = [];
